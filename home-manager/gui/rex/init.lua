@@ -4,4 +4,4 @@ rex.bind("shift+left", "client.tab.previous")
 
 -- tmux like bindings
 rex.bind("ctrl+b>c", "client.tab.new")
--- rex.bind("ctrl+b>[", "copy_mode")
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")
