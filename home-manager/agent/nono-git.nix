@@ -131,6 +131,9 @@
       "@git:toplevel"
       "@git:common-dir"
       "@git:hooks-path"
+      # Git lists the XDG config directory to resolve its default excludes file
+      # (git/ignore), so the directory needs a grant of its own.
+      "~/.config/git"
       "/nix/store"
       "/tmp"
       "$TMPDIR"
