@@ -17,7 +17,6 @@ in {
         inherit system;
         overlays = [
           inputs.llm-agents.overlays.shared-nixpkgs
-          inputs.neovim-nightly-overlay.overlays.default
         ];
         config.allowUnfreePredicate = pkg:
           builtins.elem (inputs.nixpkgs.lib.getName pkg) [
