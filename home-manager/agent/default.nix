@@ -7,6 +7,8 @@
 }: let
   nonoConfig = import ./nono.nix {inherit pkgs lib;};
 in {
+  imports = [./nono-local-overlay.nix];
+
   home.packages = with pkgs;
     [
       llm-agents.pi

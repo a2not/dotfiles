@@ -4,7 +4,8 @@
 }: let
   gitPolicy = import ./nono-git.nix {inherit pkgs lib;};
 in {
-  extends = "nolabs-ai/pi";
+  # Rendered from sops at activation; holds sops values kept out of this repo.
+  extends = ["nolabs-ai/pi" "local-overlay"];
   meta = {
     name = "sandbox";
     version = "1.0.0";

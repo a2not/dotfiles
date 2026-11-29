@@ -10,7 +10,6 @@
     ["--version"]
     ["--help"]
     ["-h"]
-    ["auth" "status"]
   ];
   # Non-mutating GitHub operations, with no child filesystem write grants.
   # Match specific leaf subcommands, not arbitrary arguments or command groups.
@@ -69,60 +68,60 @@
     ["ruleset" "view"]
     ["attestation" "verify"]
     ["attestation" "trusted-root"]
+    # verify phantom token with `nono run --profile sandbox --allow-cwd --strict-broker-path --silent -- gh auth token --hostname github.sakura.code`
+    ["auth" "token"]
+    ["auth" "status"]
   ];
-  ghSandbox =
-    {
-      fs_read = [
-        "."
-        "/nix/store"
-        "~/.config/gh"
-        "~/.config/git"
-      ];
-      # CA bundles for Linux and macOS; missing paths are skipped.
-      fs_read_file = ["/etc/ssl/certs/ca-certificates.crt" "/etc/ssl/cert.pem"];
-      # gh may write temporary files/caches; the config directory stays read-only.
-      fs_write = ["/tmp"];
-      fs_write_file = [];
-      # Direct outbound access, independent of the session's proxy.
-      network = {
-        allow_all = true;
-      };
-      open_urls = {
-        allow_origins = [];
-        allow_localhost = false;
-      };
-      allow_launch_services = false;
-      environment = {
-        # Do not inherit the session proxy CA path: gh connects directly.
-        # Also strip tokens, debug logging, editors, pagers, browser commands,
-        # and alternate GH_CONFIG_DIR/GH_HOST settings.
-        allow_vars = ["HOME" "USER" "LOGNAME" "LANG" "LC_*" "TZ" "TERM"];
-        set_vars = {
-          GH_TELEMETRY = "false";
-          GH_NO_UPDATE_NOTIFIER = "1";
-          GH_NO_EXTENSION_UPDATE_NOTIFIER = "1";
-          GH_PROMPT_DISABLED = "1";
-          GH_PAGER = "cat";
-          # Also neutralize browser flag variants that token matchers cannot catch.
-          GH_BROWSER = "${pkgs.coreutils}/bin/false";
-          BROWSER = "${pkgs.coreutils}/bin/false";
-        };
-      };
-      # Authentication uses the host's gh config, or the login keychain on macOS
-      # (see the Darwin-only grants below). Provision a minimally scoped token
-      # outside Pi; argv filtering cannot reduce its scope.
-    }
-    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
-      # gh keeps its token in the login keychain, and its keyring backend reads it
-      # by running /usr/bin/security. A command sandbox denies the keychain
-      # (deny_keychains_macos) and child execs by default, so an authenticated gh
-      # otherwise sends unauthenticated requests and fails with HTTP 401.
-      # keychain_access opens only the login keychain; the session keeps the deny.
-      keychain_access = "read";
-      unsafe_macos_seatbelt_rules = [
-        ''(allow process-exec* (literal "/usr/bin/security"))''
-      ];
+  ghSandbox = {
+    fs_read = [
+      "."
+      "/nix/store"
+      "$XDG_CONFIG_HOME/git"
+      # No gh config path: $XDG_CONFIG_HOME/gh/hosts.yml holds the real tokens, and gh treats an
+      # unreadable hosts.yml as fatal, so GH_CONFIG_DIR is redirected below.
+    ];
+    # CA bundles for Linux and macOS; missing paths are skipped.
+    fs_read_file = ["/etc/ssl/certs/ca-certificates.crt" "/etc/ssl/cert.pem"];
+    # gh may write temporary files/caches, including its redirected config dir.
+    # Write-only, so nothing under /tmp is readable from this sandbox.
+    fs_write = ["/tmp"];
+    fs_write_file = [];
+    # No direct egress: the only route is the proxy credential from
+    # local-overlay, whose upstream needs no domain grant.
+    network = {
+      allow_all = false;
     };
+    open_urls = {
+      allow_origins = [];
+      allow_localhost = false;
+    };
+    allow_launch_services = false;
+    environment = {
+      # Strip tokens, debug logging, editors, pagers, browser commands, and
+      # alternate GH_CONFIG_DIR/GH_HOST. Any token gh sees is a phantom, and
+      # nono injects the scoped proxy's CA and HTTPS_PROXY regardless of this
+      # list.
+      allow_vars = ["HOME" "USER" "LOGNAME" "LANG" "LC_*" "TZ" "TERM"];
+      set_vars = {
+        # Depends on gh's config loader (cli/go-gh pkg/config): it tolerates a
+        # missing file only when os.IsNotExist and aborts on anything else.
+        # Unset, the dir is ~/.config/gh, whose hosts.yml holds real tokens and
+        # is ungranted, so every run would abort. Pointed at an absent dir, both
+        # config.yml and hosts.yml read as absent and gh falls back to defaults.
+        # Nothing creates it: allowed commands are read-only. If another user did
+        # squat /tmp/gh-config, gh would see EACCES instead of ENOENT and fail.
+        GH_CONFIG_DIR = "/tmp/gh-config";
+        GH_TELEMETRY = "false";
+        GH_NO_UPDATE_NOTIFIER = "1";
+        GH_NO_EXTENSION_UPDATE_NOTIFIER = "1";
+        GH_PROMPT_DISABLED = "1";
+        GH_PAGER = "cat";
+        # Also neutralize browser flag variants that token matchers cannot catch.
+        GH_BROWSER = "${pkgs.coreutils}/bin/false";
+        BROWSER = "${pkgs.coreutils}/bin/false";
+      };
+    };
+  };
   # Scanner subprocesses get read-only checkout access and temporary storage.
   # Direct Git and Lefthook's Git manage the checkout; Lefthook refreshes hooks.
   hookSandbox = {
