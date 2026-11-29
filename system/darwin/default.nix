@@ -11,7 +11,7 @@
 
   system.primaryUser = username;
   system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
-  system.stateVersion = 6; # nix-darwin specific
+  system.stateVersion = 7; # nix-darwin specific
 
   nix = {
     package = pkgs.nix;

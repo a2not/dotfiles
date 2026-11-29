@@ -52,5 +52,5 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
   # boot.kernelParams = ["console=tty0"];
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
 }

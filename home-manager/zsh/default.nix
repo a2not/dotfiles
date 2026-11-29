@@ -168,9 +168,6 @@ in {
           printf '\033]52;c;%s\a' "$(${pkgs.coreutils}/bin/base64 | ${pkgs.coreutils}/bin/tr -d '\r\n')"
         }
       '';
-
-    # NOTE: align with new default value from home.stateVersion >= 26.05
-    dotDir = "${config.xdg.configHome}/zsh";
   };
 
   home.file = {
