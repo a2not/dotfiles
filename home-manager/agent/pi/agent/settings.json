@@ -13,13 +13,13 @@
     "sakura/preview/GLM-5.3-Flash"
   ],
   "hideThinkingBlock": false,
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "packages": [
     {
       "source": "~/.config/nono/packages/nolabs-ai/pi"
     },
     {
-      "source": "git:github.com/michael-denyer/pstack-claude@v0.9.136"
+      "source": "git:github.com/michael-denyer/pstack-claude@v0.9.160"
     }
   ],
   "theme": "dark",

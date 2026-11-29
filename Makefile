@@ -55,6 +55,10 @@ kernel-clean:
 update:
 	nix flake update
 
+.PHONY: update-pi-extensions
+update-pi-extensions:
+	~/.nix-profile/bin/pi update --extensions
+
 .PHONY: nixos-rebuild
 nixos-rebuild:
 	sudo nixos-rebuild switch --flake .#lima --impure
