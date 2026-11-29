@@ -11,6 +11,9 @@ images:
 mounts:
   - location: "~/Downloads/"
     writable: false
+  - location: "~/src/"
+    mountPoint: "{{.Home}}/src/"
+    writable: true
 
   # /tmp/lima is no longer mounted by default since Lima v2.0.
   - location: "{{.GlobalTempDir}}/lima/{{.Name}}/"
