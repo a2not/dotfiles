@@ -27,12 +27,12 @@ init:
 
 .PHONY: sops-age
 sops-age:
-	@if [ -f /var/lib/sops-nix/keys.txt ]; then \
+	@if [ -s /var/lib/sops-nix/keys.txt ]; then \
 		echo "age key already exists at /var/lib/sops-nix/keys.txt"; \
 	else \
 		sudo mkdir -p /var/lib/sops-nix; \
 		sudo touch /var/lib/sops-nix/keys.txt; \
-		sudo chown "$(id -un):$(id -gn)" /var/lib/sops-nix/keys.txt; \
+		sudo chown "$$(id -u):$$(id -g)" /var/lib/sops-nix/keys.txt; \
 		sudo chmod 600 /var/lib/sops-nix/keys.txt; \
 		sudo vim /var/lib/sops-nix/keys.txt; \
 	fi
