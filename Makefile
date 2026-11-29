@@ -82,9 +82,9 @@ lima-vm:
 
 .PHONY: init-lima
 init-lima:
-	limactl shell $(LIMA_VM_NAME) -- bash -c "[ -d ~/dotfiles ] || git clone git@github.com:a2not/dotfiles.git ~/dotfiles"
+	limactl shell $(LIMA_VM_NAME) -- bash -c "[ -d ~/dotfiles ] || GIT_SSH_COMMAND='ssh -o StrictHostKeyChecking=accept-new' git clone git@github.com:a2not/dotfiles.git ~/dotfiles"
 	limactl shell $(LIMA_VM_NAME) -- bash -c "cd ~/dotfiles && git pull"
 	limactl shell $(LIMA_VM_NAME) -- bash -c "cd ~/dotfiles && nix-shell -p gnumake -p vim --run 'make sops-age'"
-	limactl shell $(LIMA_VM_NAME) -- bash -c "cd ~/dotfiles && nix-shell -p gnumake -p vim --run 'make nixos-rebuild'"
-	limactl shell $(LIMA_VM_NAME) -- bash -c "cd ~/dotfiles && nix-shell -p gnumake -p vim --run 'make home-linux'"
+	limactl shell $(LIMA_VM_NAME) -- bash -c "cd ~/dotfiles && nix-shell -p gnumake --run 'make nixos-rebuild'"
+	limactl shell $(LIMA_VM_NAME) -- bash -c "cd ~/dotfiles && nix-shell -p gnumake --run 'make home-linux'"
 
