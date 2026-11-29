@@ -70,7 +70,7 @@ img:
 	nix build .#img --out-link result-aarch64 --impure
 
 # NOTE: alternating vm name with "default" <-> "nixos" b/w generations.
-LIMA_VM_NAME := nixos
+LIMA_VM_NAME := default
 
 .PHONY: lima-vm
 lima-vm:

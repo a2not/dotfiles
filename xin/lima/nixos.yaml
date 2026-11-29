@@ -9,7 +9,6 @@ images:
 #     arch: "aarch64"
 
 mounts:
-mounts:
   - location: "~/Downloads/"
     writable: false
 
@@ -36,7 +35,7 @@ containerd:
 
 ## NOTE: user defined below
 memory: 16GiB
-disk: 200GiB
+disk: 100GiB
 ssh:
   forwardAgent: true
 
