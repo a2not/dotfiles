@@ -2,23 +2,26 @@
 
 [![built with nix](https://builtwithnix.org/badge.svg)](https://builtwithnix.org)
 
-## install Nix
+Personal Nix flake: home-manager (macOS + Linux), nix-darwin, NixOS on a lima VM.
+
+## usage
 
 ```sh
-sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --daemon
-# enable flakes
-mkdir -p ~/.config/nix && \
-  echo "experimental-features = nix-command flakes" > ~/.config/nix/nix.conf
-```
-
-## home-manager setup
-
-```sh
-# prepare age key to decrypt sops-nix. it's in the password manager.
+# age key for sops-nix. it's in the password manager.
 make sops-age
 
-# voila
-make home-linux
+# home-manager switch (auto-detects platform)
+make home
+
+# system rebuild
+make darwin-rebuild    # mac
+make nixos-rebuild     # lima VM
+
+# lima VM
+make lima-vm
+make init-lima
+
+make update            # nix flake update
 ```
 
 <!--
