@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   inputs,
@@ -11,5 +12,7 @@ in {
   config = lib.mkIf isLinux {
     programs.rex.enable = true;
     services.rex.enable = true;
+
+    xdg.configFile."rex/init.lua".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home-manager/rex/init.lua";
   };
 }
