@@ -2,13 +2,13 @@
   inputs,
   username,
   homeDirectory,
-}: let
-  homeManagerConfig = import ./home.nix {inherit inputs username homeDirectory;};
-in {
+}: {
   mkHomeManager = {system}:
     inputs.home-manager.lib.homeManagerConfiguration {
+      extraSpecialArgs = {inherit inputs username homeDirectory;};
+
       modules = [
-        homeManagerConfig
+        ./home.nix
 
         inputs.sops-nix.homeManagerModules.sops
       ];

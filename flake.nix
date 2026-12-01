@@ -31,6 +31,14 @@
       url = "github:nix-community/nixos-generators";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # NOTE: Rex has no stable release yet, so this tracks the preview channel.
+    # Only `homeModules.default` is used, from `home-manager/rex`.
+    # https://www.superlogical.com/rex/docs/linux/installation#the-home-manager-module
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {

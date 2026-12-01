@@ -15,5 +15,9 @@
       "docker"
     ];
     useDefaultShell = true;
+
+    # Rex runs as a systemd user service (`home-manager/rex`). Lingering keeps
+    # it up while logged out, so sessions survive an SSH disconnect.
+    linger = true;
   };
 }

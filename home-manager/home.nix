@@ -2,13 +2,9 @@
   inputs,
   username,
   homeDirectory,
-}: {
   pkgs,
-  config,
   ...
 }: {
-  _module.args.inputs = inputs;
-
   home.stateVersion = "26.11";
 
   home.username = username;
@@ -32,6 +28,7 @@
     ./zsh
     ./git
     ./ssh
+    ./rex
     ./tmux
     ./neovim
     ./agent
