@@ -11,6 +11,9 @@ images:
 mounts:
   - location: "~/Downloads/"
     writable: false
+  - location: "~/dotfiles/"
+    mountPoint: "{{.Home}}/dotfiles/"
+    writable: true
   - location: "~/src/"
     mountPoint: "{{.Home}}/src/"
     writable: true
