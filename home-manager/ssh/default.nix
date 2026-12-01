@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -9,33 +10,29 @@ in {
     enable = true;
     enableDefaultConfig = false;
 
-    settings = {
-      "*" = {
-        forwardAgent = true;
-        identitiesOnly = true;
-        identityFile = "~/.ssh/default.pub";
-        strictHostKeyChecking = "accept-new";
-        controlMaster = "auto";
-        controlPersist = "10m";
-        controlPath = "~/.ssh/controlmasters/%r@%h:%p";
+    settings."*" =
+      {
+        ForwardAgent = true;
+        IdentitiesOnly = true;
+        IdentityFile = "~/.ssh/default.pub";
+        StrictHostKeyChecking = "accept-new";
+        ControlMaster = "auto";
+        ControlPersist = "10m";
+        ControlPath = "~/.ssh/controlmasters/%r@%h:%p";
+      }
+      # macOS specific
+      // lib.optionalAttrs isDarwin {
+        IgnoreUnknown = "UseKeychain";
+        UseKeychain = "yes";
+        AddKeysToAgent = "yes";
+        # Quote the path: ssh takes a single argument and the 1Password
+        # path contains spaces.
+        IdentityAgent = ''"~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"'';
       };
-    };
 
-    extraConfig = (
-      if isDarwin
-      then ''
-        Host *
-          # NOTE: macos specific
-          IgnoreUnknown UseKeychain
-          UseKeychain yes
-          AddKeysToAgent yes
-          IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-      ''
-      else ""
-    );
-    includes = [
-      "${config.sops.secrets."ssh_config/cloud".path}"
-    ];
+    includes =
+      ["${config.sops.secrets."ssh_config/cloud".path}"]
+      ++ lib.optionals isDarwin ["~/.lima/default/ssh.config"];
   };
 
   home.file.".ssh/default.pub".text = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJwngyM1+KxNLaSFhSYuilEgS36eqwaC8LV3GWd5Pu/z";
