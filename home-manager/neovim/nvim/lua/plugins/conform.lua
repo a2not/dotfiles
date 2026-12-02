@@ -45,6 +45,7 @@ return {
       python = { 'ruff_organize_imports', 'ruff_format' },
       go = { 'goimports', 'gofumpt' },
       nix = { 'alejandra' },
+      gleam = { 'gleam' },
 
       terraform = { 'terraform_fmt' },
       tf = { 'terraform_fmt' },
@@ -58,6 +59,11 @@ return {
       -- typescriptreact = { 'biome', 'eslint', 'prettierd', 'prettier', stop_after_first = true },
     },
     formatters = {
+      gleam = {
+        command = 'gleam',
+        args = { 'format', '--stdin' },
+        stdin = true,
+      },
       ruff_format = {
         prepend_args = { '--line-length', '120' },
       },

@@ -54,6 +54,7 @@
       tflint
 
       zls
+      gleam
       typespec
       intelephense
 

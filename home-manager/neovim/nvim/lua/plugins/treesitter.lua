@@ -17,6 +17,7 @@ return {
         'cmake',
         'css',
         'go',
+        'gleam',
         'gomod',
         'gosum',
         'html',

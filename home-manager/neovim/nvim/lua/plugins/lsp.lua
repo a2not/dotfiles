@@ -98,6 +98,7 @@ return {
         'gopls',
         'golangci_lint_ls',
         'zls',
+        'gleam',
         'html',
         'terraformls',
         'tflint',
