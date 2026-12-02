@@ -10,6 +10,7 @@
       "docs/superpowers/"
       ".superpowers/"
       "graphify-out/"
+      "/.audit/"
     ];
   };
   programs.delta = {
