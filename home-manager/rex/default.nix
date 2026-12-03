@@ -22,10 +22,12 @@ in {
   ];
 
   # NOTE: adding lima vm as Rex remote host, assuming `~/.ssh/config` has "Includes ~/.lima/default/ssh.config"
+  #       note that in the current version of Rex, hosts registered by cli will not appear in the UI.
   # $ rex hosts add lima-default ssh://lima-default
   #
-  # port forwarding required to ssh agent forwarding to work. Rex automatically set SSH_AUTH_SOCK on remote session.
-  # $ rex --server lima-default forward new -R 18340:127.0.0.1:18340
+  # ssh-agent forwarding
+  # $ rex forward ssh-agent --server lima-default
   #
-  # note that in the current version of Rex, hosts registered by cli will not appear in the UI.
+  # port forwarding example
+  # $ rex --server lima-default forward new -R 18340:127.0.0.1:18340
 }
