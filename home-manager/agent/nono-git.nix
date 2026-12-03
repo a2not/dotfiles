@@ -68,7 +68,7 @@
     ["ruleset" "view"]
     ["attestation" "verify"]
     ["attestation" "trusted-root"]
-    # verify phantom token with `nono run --profile sandbox --allow-cwd --silent -- gh auth token --hostname github.sakura.code`
+    # verify phantom token with `nono run --profile sandbox --allow-cwd --strict-broker-path --silent -- gh auth token --hostname github.sakura.code`
     ["auth" "token"]
     ["auth" "status"]
   ];

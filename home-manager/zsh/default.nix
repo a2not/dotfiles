@@ -111,7 +111,7 @@ in {
     shellAliases =
       {
         ls = "eza";
-        pi = "nono run --profile sandbox --allow-cwd --silent -- pi";
+        pi = "nono run --profile sandbox --allow-cwd --strict-broker-path --silent -- pi";
       }
       // pkgs.lib.optionalAttrs isDarwin {
         lima-default = mkLimaAlias "default";
