@@ -13,7 +13,7 @@ brew "ekovshilovsky/tap/op-forward", trusted: true
 brew "local-a2not/lima@2.1.4/lima", trusted: true
 cask "1password"
 cask "1password-cli"
-cask "firefox@nightly"
+cask "firefox"
 cask "ghostty"
 cask "gimp"
 cask "gitify"
