@@ -23,22 +23,6 @@ vim.filetype.add({
   },
 })
 
--- Playbooks can live anywhere (`deploy.yml`, `site.yml`, ...). Spot the
--- canonical `- hosts:` play list and reuse the Ansible filetype there too.
-vim.api.nvim_create_autocmd('FileType', {
-  group = vim.api.nvim_create_augroup('AnsibleFiletype', { clear = true }),
-  pattern = 'yaml',
-  callback = function(args)
-    for _, line in ipairs(vim.api.nvim_buf_get_lines(args.buf, 0, 30, false)) do
-      if line:match('^%-%s+hosts:') then
-        vim.bo[args.buf].filetype = 'yaml.ansible'
-        return
-      end
-    end
-  end,
-  desc = 'Use yaml.ansible for Ansible playbooks',
-})
-
 vim.api.nvim_create_autocmd({ 'TextYankPost' }, {
   group = vim.api.nvim_create_augroup('HighlightYank', { clear = true }),
   callback = function()
