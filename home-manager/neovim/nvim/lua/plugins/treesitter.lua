@@ -35,6 +35,7 @@ return {
         'regex',
         'rust',
         'hcl',
+        'jinja', -- pulls in jinja_inline via its `requires`
         'toml',
         'tsx',
         'typescript',

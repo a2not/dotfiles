@@ -36,6 +36,7 @@
       nixd
       stylua
       lua-language-server
+      djlint
 
       go
       gopls
@@ -49,6 +50,8 @@
       python3
       basedpyright
       ruff
+      ansible
+      ansible-language-server
       terraform
       terraform-ls
       tflint
