@@ -89,6 +89,7 @@ return {
       })
 
       vim.lsp.enable({
+        'ansiblels',
         'lua_ls',
         'rust_analyzer',
         'copilot',

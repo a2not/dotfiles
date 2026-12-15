@@ -16,7 +16,7 @@ return {
     notify_on_error = false,
     format_on_save = function(bufnr)
       -- Disable autoformat on certain filetypes
-      local ignore_filetypes = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'php', 'json' }
+      local ignore_filetypes = { 'javascript', 'typescript', 'javascriptreact', 'typescriptreact', 'php', 'json', 'jinja' }
       if vim.tbl_contains(ignore_filetypes, vim.bo[bufnr].filetype) then
         return
       end
@@ -46,6 +46,7 @@ return {
       go = { 'goimports', 'gofumpt' },
       nix = { 'alejandra' },
       gleam = { 'gleam' },
+      jinja = { 'djlint' },
 
       terraform = { 'terraform_fmt' },
       tf = { 'terraform_fmt' },
@@ -66,6 +67,9 @@ return {
       },
       ruff_format = {
         prepend_args = { '--line-length', '120' },
+      },
+      djlint = {
+        prepend_args = { '--profile=jinja' },
       },
     },
   },
