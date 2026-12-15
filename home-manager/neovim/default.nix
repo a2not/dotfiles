@@ -51,7 +51,6 @@
       basedpyright
       ruff
       ansible
-      ansible-lint
       ansible-language-server
       terraform
       terraform-ls
