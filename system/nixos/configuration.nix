@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   lib,
   ...
@@ -7,7 +8,7 @@
   time.timeZone = "Asia/Tokyo";
 
   sops = {
-    defaultSopsFile = ../../secrets/secrets.yaml;
+    defaultSopsFile = inputs.secrets + "/secrets.yaml";
     defaultSopsFormat = "yaml";
     age.keyFile = "/var/lib/sops-nix/keys.txt";
 

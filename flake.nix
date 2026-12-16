@@ -17,6 +17,10 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    secrets = {
+      url = "git+ssh://git@github.com/a2not/secrets.git";
+      flake = false;
+    };
 
     llm-agents = {
       url = "github:numtide/llm-agents.nix";

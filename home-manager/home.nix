@@ -42,7 +42,7 @@
 
   sops = {
     age.keyFile = "/var/lib/sops-nix/keys.txt";
-    defaultSopsFile = ../secrets/secrets.yaml;
+    defaultSopsFile = inputs.secrets + "/secrets.yaml";
     defaultSopsFormat = "yaml";
   };
 

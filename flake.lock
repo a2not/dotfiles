@@ -272,7 +272,24 @@
         "nixos-lima": "nixos-lima",
         "nixpkgs": "nixpkgs",
         "rex": "rex",
+        "secrets": "secrets",
         "sops-nix": "sops-nix"
+      }
+    },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797379806,
+        "narHash": "sha256-g2V1F4GGi4/o2mxBAGanbMVPMW+81WvrBydzC0l79vg=",
+        "ref": "refs/heads/main",
+        "rev": "cb317c80b57844d453b3fed27044a20f39e29c7e",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/a2not/secrets.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/a2not/secrets.git"
       }
     },
     "sops-nix": {
