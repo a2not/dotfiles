@@ -279,11 +279,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797380870,
-        "narHash": "sha256-8rW3IrEh3V8H4AjWw1H4U6ugBRsl16+xTbs+siEegvo=",
+        "lastModified": 1797464289,
+        "narHash": "sha256-+P77fI3WC6xfeAPxYgTVXeprbKXBYCk685bdEXF736s=",
         "ref": "refs/heads/main",
-        "rev": "f6d74d530fc687e3abbe64a779c327fb6652bab9",
-        "revCount": 2,
+        "rev": "ea5185fdd2bc17dbfbb87394693ad394e598bd7e",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@github.com/a2not/secrets.git"
       },
