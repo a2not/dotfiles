@@ -9,6 +9,7 @@ background-opacity = 0.9
 background-blur-radius = 20
 
 macos-titlebar-style = tabs
+macos-option-as-alt = true
 
 # for 1800 x 1169
 font-size = 17
